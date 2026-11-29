@@ -1,0 +1,131 @@
+[
+  {
+    "id": "driving",
+    "label": "Driving",
+    "osm": [
+      "[\"office\"=\"travel_agent\"]",
+      "[\"amenity\"=\"taxi\"]",
+      "[\"shop\"=\"car_repair\"]"
+    ],
+    "role": "driver"
+  },
+  {
+    "id": "cooking",
+    "label": "Cooking",
+    "osm": [
+      "[\"amenity\"=\"restaurant\"]",
+      "[\"amenity\"=\"fast_food\"]"
+    ],
+    "role": "cook"
+  },
+  {
+    "id": "cleaning",
+    "label": "Cleaning",
+    "osm": [
+      "[\"tourism\"=\"hotel\"]",
+      "[\"amenity\"=\"hospital\"]"
+    ],
+    "role": "housekeeping"
+  },
+  {
+    "id": "security",
+    "label": "Security",
+    "osm": [
+      "[\"office\"=\"security\"]",
+      "[\"shop\"=\"mall\"]",
+      "[\"tourism\"=\"hotel\"]"
+    ],
+    "role": "security guard"
+  },
+  {
+    "id": "delivery",
+    "label": "Delivery",
+    "osm": [
+      "[\"office\"=\"courier\"]",
+      "[\"amenity\"=\"post_office\"]",
+      "[\"shop\"=\"supermarket\"]"
+    ],
+    "role": "delivery"
+  },
+  {
+    "id": "tailoring",
+    "label": "Tailoring",
+    "osm": [
+      "[\"shop\"=\"tailor\"]",
+      "[\"shop\"=\"clothes\"]"
+    ],
+    "role": "tailor"
+  },
+  {
+    "id": "construction",
+    "label": "Construction",
+    "osm": [
+      "[\"shop\"=\"hardware\"]",
+      "[\"craft\"]"
+    ],
+    "role": "construction worker"
+  },
+  {
+    "id": "electrician",
+    "label": "Electrician",
+    "osm": [
+      "[\"shop\"=\"electrical\"]",
+      "[\"craft\"=\"electrician\"]"
+    ],
+    "role": "electrician"
+  },
+  {
+    "id": "plumbing",
+    "label": "Plumbing",
+    "osm": [
+      "[\"craft\"=\"plumber\"]",
+      "[\"shop\"=\"hardware\"]"
+    ],
+    "role": "plumber"
+  },
+  {
+    "id": "mechanic",
+    "label": "Mechanic",
+    "osm": [
+      "[\"shop\"=\"car_repair\"]",
+      "[\"shop\"=\"motorcycle_repair\"]"
+    ],
+    "role": "mechanic"
+  },
+  {
+    "id": "caregiving",
+    "label": "Caregiving",
+    "osm": [
+      "[\"amenity\"=\"hospital\"]",
+      "[\"amenity\"=\"clinic\"]",
+      "[\"amenity\"=\"nursing_home\"]"
+    ],
+    "role": "caregiver"
+  },
+  {
+    "id": "sales",
+    "label": "Sales",
+    "osm": [
+      "[\"shop\"=\"supermarket\"]",
+      "[\"shop\"=\"convenience\"]"
+    ],
+    "role": "sales"
+  },
+  {
+    "id": "farming",
+    "label": "Farming",
+    "osm": [
+      "[\"shop\"=\"garden_centre\"]",
+      "[\"landuse\"=\"farmyard\"]"
+    ],
+    "role": "farm worker"
+  },
+  {
+    "id": "office",
+    "label": "Office work",
+    "osm": [
+      "[\"office\"]"
+    ],
+    "role": "data entry"
+  }
+]

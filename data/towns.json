@@ -1,0 +1,138 @@
+{
+  "_note": "Offline coordinates (and job-site city names, verified) used before the map service. Add more towns any time.",
+  "towns": [
+    {
+      "names": [
+        "mysuru",
+        "mysore",
+        "ಮೈಸೂರು"
+      ],
+      "lat": 12.2958,
+      "lon": 76.6394,
+      "sites": {
+        "apna": "mysore-mysuru"
+      }
+    },
+    {
+      "names": [
+        "bengaluru",
+        "bangalore",
+        "ಬೆಂಗಳೂರು"
+      ],
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "sites": {
+        "apna": "bengaluru-bangalore"
+      }
+    },
+    {
+      "names": [
+        "hubballi",
+        "hubli",
+        "ಹುಬ್ಬಳ್ಳಿ"
+      ],
+      "lat": 15.3647,
+      "lon": 75.124
+    },
+    {
+      "names": [
+        "mangaluru",
+        "mangalore",
+        "ಮಂಗಳೂರು"
+      ],
+      "lat": 12.9141,
+      "lon": 74.856
+    },
+    {
+      "names": [
+        "belagavi",
+        "belgaum",
+        "ಬೆಳಗಾವಿ"
+      ],
+      "lat": 15.8497,
+      "lon": 74.4977
+    },
+    {
+      "names": [
+        "kalaburagi",
+        "gulbarga",
+        "ಕಲಬುರಗಿ"
+      ],
+      "lat": 17.3297,
+      "lon": 76.8343
+    },
+    {
+      "names": [
+        "davanagere",
+        "ದಾವಣಗೆರೆ"
+      ],
+      "lat": 14.4644,
+      "lon": 75.9218
+    },
+    {
+      "names": [
+        "mandya",
+        "ಮಂಡ್ಯ"
+      ],
+      "lat": 12.5223,
+      "lon": 76.897
+    },
+    {
+      "names": [
+        "hyderabad",
+        "హైదరాబాద్"
+      ],
+      "lat": 17.385,
+      "lon": 78.4867
+    },
+    {
+      "names": [
+        "chennai",
+        "சென்னை"
+      ],
+      "lat": 13.0827,
+      "lon": 80.2707
+    },
+    {
+      "names": [
+        "kochi",
+        "cochin",
+        "കൊച്ചി"
+      ],
+      "lat": 9.9312,
+      "lon": 76.2673
+    },
+    {
+      "names": [
+        "kolkata",
+        "কলকাতা"
+      ],
+      "lat": 22.5726,
+      "lon": 88.3639
+    },
+    {
+      "names": [
+        "delhi",
+        "new delhi",
+        "दिल्ली"
+      ],
+      "lat": 28.6139,
+      "lon": 77.209,
+      "sites": {
+        "apna": "delhi-ncr"
+      }
+    },
+    {
+      "names": [
+        "mumbai",
+        "bombay",
+        "मुंबई"
+      ],
+      "lat": 19.076,
+      "lon": 72.8777,
+      "sites": {
+        "apna": "mumbai-bombay"
+      }
+    }
+  ]
+}

@@ -1,0 +1,635 @@
+{
+  "_note": "Real-world answers and what the app should extract. needsAi: true = only meaningful with an AI key. 'field' = the app asked for one item; no field = the open 'say everything' prompt. noAiOnly: true = checks the no-key rules only (skipped when a key is set).",
+  "cases": [
+    {
+      "name": "1a Noise: garbled recognition, nothing real said",
+      "lang": "kn",
+      "needsAi": true,
+      "text": "ಹ್ಮ್ ಆ... ಶ್ಶ್ ಅದು ಅದು ... ಹಾ ಹಾ ಟ್ರ್ ಕ್ ... ಹ್ಮ್",
+      "expect": {
+        "nothing": true
+      }
+    },
+    {
+      "name": "1b Noise: partly heard answer, nothing invented",
+      "lang": "kn",
+      "needsAi": true,
+      "text": "ನನ್ನ ಹೆ... ಹ್ಮ್ ... ರವಿ ... ಶ್ಶ್ ... ಮೈಸೂ... ಹಾ",
+      "expect": {
+        "absent": [
+          "phone",
+          "experience",
+          "education",
+          "languages"
+        ]
+      }
+    },
+    {
+      "name": "1c Noise: asked for phone, only part of the number heard",
+      "lang": "kn",
+      "field": "phone",
+      "text": "98451 ಹ್ಮ್ 23",
+      "expect": {
+        "absent": [
+          "phone"
+        ]
+      }
+    },
+    {
+      "name": "2a Mixed Kannada + English",
+      "lang": "kn",
+      "needsAi": true,
+      "text": "My name is Shwetha, ನಾನು Hubli ಅಲ್ಲಿ stay ಮಾಡ್ತೀನಿ, 2 years tailoring experience ಇದೆ, PUC complete ಆಗಿದೆ, Kannada English ಮಾತಾಡ್ತೀನಿ",
+      "expect": {
+        "contains": {
+          "name": [
+            "shwetha",
+            "ಶ್ವೇತ"
+          ],
+          "place": [
+            "hubli",
+            "hubballi",
+            "ಹುಬ್ಬಳ್ಳಿ"
+          ],
+          "education": [
+            "puc",
+            "ಪಿಯುಸಿ"
+          ],
+          "languages": [
+            "kannada",
+            "ಕನ್ನಡ"
+          ]
+        },
+        "equals": {
+          "experience": "2"
+        },
+        "tags": [
+          "tailoring"
+        ]
+      }
+    },
+    {
+      "name": "2b Mixed Tamil + Telugu (app in Tamil)",
+      "lang": "ta",
+      "needsAi": true,
+      "text": "என் பெயர் லக்ஷ்மி, నేను చెన్నైలో ఉంటాను, మూడు సంవత్సరాలు వంట పని చేశాను",
+      "expect": {
+        "contains": {
+          "name": [
+            "லக்ஷ்மி",
+            "lakshmi",
+            "లక్ష్మి"
+          ],
+          "place": [
+            "சென்னை",
+            "chennai",
+            "చెన్నై"
+          ]
+        },
+        "equals": {
+          "experience": "3"
+        },
+        "tags": [
+          "cooking"
+        ]
+      }
+    },
+    {
+      "name": "2c Mixed Kannada + English, one item at a time (no AI needed)",
+      "lang": "kn",
+      "field": "skills",
+      "text": "driving ಮತ್ತು ಅಡುಗೆ",
+      "expect": {
+        "tags": [
+          "driving",
+          "cooking"
+        ],
+        "equals": {
+          "skills": "driving, ಅಡುಗೆ"
+        }
+      },
+      "noAiOnly": true
+    },
+    {
+      "name": "2c-ai Mixed Kannada + English skills, with AI (written in Kannada, both skills found)",
+      "lang": "kn",
+      "field": "skills",
+      "needsAi": true,
+      "text": "driving ಮತ್ತು ಅಡುಗೆ",
+      "expect": {
+        "tags": [
+          "driving",
+          "cooking"
+        ]
+      }
+    },
+    {
+      "name": "3a Irrelevant information mixed in",
+      "lang": "kn",
+      "needsAi": true,
+      "text": "ನನ್ನ ಹೆಸರು ಮಂಜು. ನನಗೆ ಕ್ರಿಕೆಟ್ ಅಂದ್ರೆ ತುಂಬಾ ಇಷ್ಟ. ನಮ್ಮ ಅಪ್ಪ ರೈತರು. ನನಗೆ 15000 ಸಂಬಳ ಬೇಕು. ನಾನು ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ ಕೆಲಸ ಮಾಡ್ತೀನಿ.",
+      "expect": {
+        "contains": {
+          "name": [
+            "ಮಂಜು",
+            "manju"
+          ],
+          "skills": [
+            "ಎಲೆಕ್ಟ್ರಿ",
+            "electric"
+          ]
+        },
+        "absent": [
+          "phone",
+          "experience"
+        ],
+        "tags": [
+          "electrician"
+        ],
+        "notTags": [
+          "farming"
+        ]
+      }
+    },
+    {
+      "name": "3b Only irrelevant talk",
+      "lang": "hi",
+      "needsAi": true,
+      "text": "आज बहुत गर्मी है, मेरा बेटा स्कूल गया है, मुझे चाय पसंद है",
+      "expect": {
+        "nothing": true
+      }
+    },
+    {
+      "name": "4a Age said instead of experience (asked experience)",
+      "lang": "kn",
+      "field": "experience",
+      "needsAi": true,
+      "text": "ನನಗೆ 25 ವರ್ಷ ವಯಸ್ಸು",
+      "expect": {
+        "absentOrCheck": [
+          "experience"
+        ]
+      }
+    },
+    {
+      "name": "4a2 Age said instead of experience, no AI",
+      "lang": "kn",
+      "field": "experience",
+      "text": "ನನಗೆ 25 ವರ್ಷ ವಯಸ್ಸು",
+      "expect": {
+        "absent": [
+          "experience"
+        ]
+      }
+    },
+    {
+      "name": "4b Age and experience both said: take experience, not age",
+      "lang": "kn",
+      "needsAi": true,
+      "text": "ನನಗೆ 30 ವರ್ಷ ವಯಸ್ಸು, 6 ವರ್ಷ ಡ್ರೈವಿಂಗ್ ಅನುಭವ ಇದೆ",
+      "expect": {
+        "equals": {
+          "experience": "6"
+        },
+        "tags": [
+          "driving"
+        ]
+      }
+    },
+    {
+      "name": "4c Age and experience in Hindi",
+      "lang": "hi",
+      "needsAi": true,
+      "text": "मेरी उम्र 28 साल है और मैंने 5 साल ड्राइवर का काम किया है",
+      "expect": {
+        "equals": {
+          "experience": "5"
+        }
+      }
+    },
+    {
+      "name": "4d Asked phone, gave place instead",
+      "lang": "hi",
+      "field": "phone",
+      "text": "मैं पटना से हूँ",
+      "expect": {
+        "absent": [
+          "phone",
+          "place"
+        ]
+      }
+    },
+    {
+      "name": "4e Asked experience, gave a very large number",
+      "lang": "kn",
+      "field": "experience",
+      "text": "45 ವರ್ಷ",
+      "expect": {
+        "absentOrCheck": [
+          "experience"
+        ]
+      }
+    },
+    {
+      "name": "2d Languages list in Hindi split on और (no AI)",
+      "lang": "hi",
+      "field": "languages",
+      "text": "हिंदी और भोजपुरी",
+      "expect": {
+        "equals": {
+          "languages": "हिंदी, भोजपुरी"
+        }
+      }
+    },
+    {
+      "name": "5a English, everything at once",
+      "lang": "en",
+      "needsAi": true,
+      "text": "Hi, I'm Priya from Mangalore. I've been working as a cook for about four years, I studied till 12th, I speak Tulu, Kannada and English, my number is 9845012345.",
+      "expect": {
+        "contains": {
+          "name": [
+            "priya"
+          ],
+          "place": [
+            "mangal"
+          ],
+          "education": [
+            "12"
+          ],
+          "languages": [
+            "tulu",
+            "kannada",
+            "english"
+          ]
+        },
+        "equals": {
+          "experience": "4",
+          "phone": "+91 9845012345"
+        },
+        "tags": [
+          "cooking"
+        ]
+      }
+    },
+    {
+      "name": "5b English, one item: name (no AI)",
+      "lang": "en",
+      "field": "name",
+      "text": "my name is Priya Shetty",
+      "expect": {
+        "equals": {
+          "name": "Priya Shetty"
+        }
+      }
+    },
+    {
+      "name": "5c English, age instead of experience (no AI)",
+      "lang": "en",
+      "field": "experience",
+      "text": "I am 30 years old",
+      "expect": {
+        "absent": [
+          "experience"
+        ]
+      }
+    },
+    {
+      "name": "5d English, skills list split on 'and' (no AI)",
+      "lang": "en",
+      "field": "skills",
+      "text": "driving and cooking",
+      "expect": {
+        "equals": {
+          "skills": "driving, cooking"
+        },
+        "tags": [
+          "driving",
+          "cooking"
+        ]
+      }
+    },
+    {
+      "name": "Greeting only is not a name (English)",
+      "lang": "en",
+      "field": "name",
+      "text": "Hi, hello, how are you",
+      "expect": {
+        "absent": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Greeting only is not a name (Kannada)",
+      "lang": "kn",
+      "field": "name",
+      "text": "ಹಲೋ ಹೇಗಿದ್ದೀರಾ",
+      "expect": {
+        "absent": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Greeting before the name is dropped (Kannada)",
+      "lang": "kn",
+      "field": "name",
+      "text": "ನಮಸ್ಕಾರ, ನನ್ನ ಹೆಸರು ಲಕ್ಷ್ಮಿ",
+      "expect": {
+        "equals": {
+          "name": "ಲಕ್ಷ್ಮಿ"
+        }
+      }
+    },
+    {
+      "name": "Greeting before the name is dropped (Hindi)",
+      "lang": "hi",
+      "field": "name",
+      "text": "नमस्ते, मेरा नाम सुनीता है",
+      "expect": {
+        "equals": {
+          "name": "सुनीता"
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "name": "Gender in a sentence, no AI (English)",
+      "expect": {
+        "equals": {
+          "gender": "female"
+        }
+      },
+      "text": "I am female",
+      "field": "gender"
+    },
+    {
+      "lang": "kn",
+      "name": "Gender in Kannada, no AI",
+      "expect": {
+        "equals": {
+          "gender": "female"
+        }
+      },
+      "text": "ನಾನು ಮಹಿಳೆ",
+      "field": "gender"
+    },
+    {
+      "lang": "hi",
+      "name": "Gender in Hindi, no AI",
+      "expect": {
+        "equals": {
+          "gender": "male"
+        }
+      },
+      "text": "मैं पुरुष हूँ",
+      "field": "gender"
+    },
+    {
+      "lang": "te",
+      "name": "Gender in Telugu with a word ending, no AI",
+      "expect": {
+        "equals": {
+          "gender": "male"
+        }
+      },
+      "text": "నేను మగవాడిని",
+      "field": "gender"
+    },
+    {
+      "lang": "ta",
+      "name": "Gender in Tamil, no AI",
+      "expect": {
+        "equals": {
+          "gender": "female"
+        }
+      },
+      "text": "நான் பெண்",
+      "field": "gender"
+    },
+    {
+      "lang": "kn",
+      "name": "Gender: English word while app is in Kannada, no AI",
+      "expect": {
+        "equals": {
+          "gender": "male"
+        }
+      },
+      "text": "male",
+      "field": "gender"
+    },
+    {
+      "lang": "en",
+      "name": "Gender: prefer not to say, no AI",
+      "expect": {
+        "equals": {
+          "gender": "__none__"
+        }
+      },
+      "text": "I don't want to say",
+      "field": "gender"
+    },
+    {
+      "lang": "en",
+      "name": "Gender: both words said, nothing guessed",
+      "expect": {
+        "absent": [
+          "gender"
+        ]
+      },
+      "text": "male or female",
+      "field": "gender"
+    },
+    {
+      "name": "Hesitation sounds are removed (English, one item)",
+      "lang": "en",
+      "field": "name",
+      "text": "ah, my name is, umm, Ravi Kumar",
+      "expect": {
+        "equals": {
+          "name": "Ravi Kumar"
+        }
+      }
+    },
+    {
+      "name": "Hesitation sounds are removed (Kannada phone)",
+      "lang": "kn",
+      "field": "phone",
+      "text": "ನನ್ನ ಫೋನ್ ನಂಬರ್ ಆ 98450 ಅಂ 12345",
+      "expect": {
+        "equals": {
+          "phone": "+91 9845012345"
+        }
+      }
+    },
+    {
+      "name": "Mechanical engineering is not the mechanic job type",
+      "lang": "en",
+      "field": "skills",
+      "text": "mechanical engineering, ummm, driving and C programming",
+      "expect": {
+        "tags": [
+          "driving"
+        ],
+        "notTags": [
+          "mechanic",
+          "office"
+        ],
+        "containsAll": {
+          "skills": [
+            "mechanical",
+            "programming"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Every skill is kept, technical ones too (AI)",
+      "lang": "en",
+      "needsAi": true,
+      "text": "Hmm, my name is, ah, Sharath. I know umm mechanical designing and C programming, er, I live in Bengaluru",
+      "expect": {
+        "containsAll": {
+          "skills": [
+            "mechanical",
+            "programming"
+          ]
+        },
+        "notTags": [
+          "mechanic"
+        ]
+      }
+    },
+    {
+      "name": "Phone: English number words in Kannada letters",
+      "lang": "kn",
+      "field": "phone",
+      "text": "ನನ್ನ ಫೋನ್ ನಂಬರ್ ಆ ಸೆವೆನ್ ಟು ಜೀರೋ ಫೋರ್ ಟು ಸೆವೆನ್ ಜೀರೋ ಏಟ್ ತ್ರೀ ಫೈವ್",
+      "expect": {
+        "equals": {
+          "phone": "+91 7204270835"
+        }
+      }
+    },
+    {
+      "name": "Phone: Kannada number words in English letters (ondu eradu)",
+      "lang": "kn",
+      "field": "phone",
+      "text": "nanna phone number ombattu entu naalku aidu sonne ondu eradu mooru naalku aidu",
+      "expect": {
+        "equals": {
+          "phone": "+91 9845012345"
+        }
+      }
+    },
+    {
+      "name": "Phone: Kannada number words",
+      "lang": "kn",
+      "field": "phone",
+      "text": "ನನ್ನ ಫೋನ್ ನಂಬರ್ ಒಂಬತ್ತು ಎಂಟು ನಾಲ್ಕು ಐದು ಸೊನ್ನೆ ಒಂದು ಎರಡು ಮೂರು ನಾಲ್ಕು ಐದು",
+      "expect": {
+        "equals": {
+          "phone": "+91 9845012345"
+        }
+      }
+    },
+    {
+      "name": "Phone: Kannada digits",
+      "lang": "kn",
+      "field": "phone",
+      "text": "೯೮೪೫೦೧೨೩೪೫",
+      "expect": {
+        "equals": {
+          "phone": "+91 9845012345"
+        }
+      }
+    },
+    {
+      "name": "Phone: mixed forms with double",
+      "lang": "kn",
+      "field": "phone",
+      "text": "ombattu entu double ನಾಲ್ಕು sonne ondu eradu ಮೂರು four ಐದು",
+      "expect": {
+        "equals": {
+          "phone": "+91 9844012345"
+        }
+      }
+    },
+    {
+      "name": "Phone: English number words in Devanagari",
+      "lang": "hi",
+      "field": "phone",
+      "text": "मेरा नंबर नाइन एट फोर फाइव ज़ीरो वन टू थ्री फोर फाइव",
+      "expect": {
+        "equals": {
+          "phone": "+91 9845012345"
+        }
+      }
+    },
+    {
+      "name": "Phone: Hindi number words in English letters",
+      "lang": "hi",
+      "field": "phone",
+      "text": "mera number nau aath char paanch shunya ek do teen char paanch",
+      "expect": {
+        "equals": {
+          "phone": "+91 9845012345"
+        }
+      }
+    },
+    {
+      "name": "Phone: Telugu number words in English letters",
+      "lang": "te",
+      "field": "phone",
+      "text": "naa number tommidi enimidi naalugu aidu sunna okati rendu moodu naalugu aidu",
+      "expect": {
+        "equals": {
+          "phone": "+91 9845012345"
+        }
+      }
+    },
+    {
+      "name": "Phone: Tamil number words",
+      "lang": "ta",
+      "field": "phone",
+      "text": "என் நம்பர் ஒன்பது எட்டு நான்கு ஐந்து பூஜ்ஜியம் ஒன்று இரண்டு மூன்று நான்கு ஐந்து",
+      "expect": {
+        "equals": {
+          "phone": "+91 9845012345"
+        }
+      }
+    },
+    {
+      "name": "Phone: Malayalam number words in English letters",
+      "lang": "ml",
+      "field": "phone",
+      "text": "ente number ombathu ettu naalu anchu poojyam onnu randu moonnu naalu anchu",
+      "expect": {
+        "equals": {
+          "phone": "+91 9845012345"
+        }
+      }
+    },
+    {
+      "name": "Phone: Bengali number words",
+      "lang": "bn",
+      "field": "phone",
+      "text": "আমার নম্বর নয় আট চার পাঁচ শূন্য এক দুই তিন চার পাঁচ",
+      "expect": {
+        "equals": {
+          "phone": "+91 9845012345"
+        }
+      }
+    },
+    { "name": "Experience: just 'oh' is not Fresher", "lang": "en", "field": "experience", "text": "oh", "expect": { "absentOrCheck": ["experience"] } },
+    { "name": "Experience: 'one or two' is not 12", "lang": "en", "field": "experience", "text": "one or two", "expect": { "absentOrCheck": ["experience"] } },
+    { "name": "Experience: a calendar year is not years", "lang": "en", "field": "experience", "text": "I worked in 2019 and 2020", "noAiOnly": true, "expect": { "absent": ["experience"] } },
+    { "name": "Experience: school class is not experience", "lang": "en", "field": "experience", "text": "I studied till 10th", "expect": { "absentOrCheck": ["experience"] } },
+    { "name": "Experience: 'no experience' (Fresher) is checked", "lang": "en", "field": "experience", "text": "I have no experience", "needsAi": true, "expect": { "absentOrCheck": ["experience"] } },
+    { "name": "Experience: Kannada zero is checked", "lang": "kn", "field": "experience", "text": "ಸೊನ್ನೆ", "expect": { "absentOrCheck": ["experience"] } },
+    { "name": "Skills said without commas are split (AI)", "lang": "en", "field": "skills", "needsAi": true, "text": "designing wiring", "expect": { "containsAll": { "skills": ["designing", "wiring"] }, "minItems": { "skills": 2 } } },
+    { "name": "A two-word skill stays one (AI)", "lang": "en", "field": "skills", "needsAi": true, "text": "electrical wiring", "expect": { "equals": { "skills": ["Electrical wiring"] } } }
+  ]
+}

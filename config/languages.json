@@ -1,0 +1,51 @@
+[
+  {
+    "code": "kn",
+    "native": "ಕನ್ನಡ",
+    "english": "Kannada",
+    "speech": "kn-IN",
+    "font": "Noto Sans Kannada"
+  },
+  {
+    "code": "hi",
+    "native": "हिन्दी",
+    "english": "Hindi",
+    "speech": "hi-IN",
+    "font": "Noto Sans Devanagari"
+  },
+  {
+    "code": "te",
+    "native": "తెలుగు",
+    "english": "Telugu",
+    "speech": "te-IN",
+    "font": "Noto Sans Telugu"
+  },
+  {
+    "code": "ta",
+    "native": "தமிழ்",
+    "english": "Tamil",
+    "speech": "ta-IN",
+    "font": "Noto Sans Tamil"
+  },
+  {
+    "code": "ml",
+    "native": "മലയാളം",
+    "english": "Malayalam",
+    "speech": "ml-IN",
+    "font": "Noto Sans Malayalam"
+  },
+  {
+    "code": "bn",
+    "native": "বাংলা",
+    "english": "Bengali",
+    "speech": "bn-IN",
+    "font": "Noto Sans Bengali"
+  },
+  {
+    "code": "en",
+    "native": "English",
+    "english": "English",
+    "speech": "en-IN",
+    "font": "Noto Sans"
+  }
+]

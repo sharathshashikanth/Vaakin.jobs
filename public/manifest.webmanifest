@@ -1,0 +1,9 @@
+{
+  "name": "Vaakin.jobs",
+  "short_name": "Vaakin.jobs",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF9E6",
+  "theme_color": "#0F6E56",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

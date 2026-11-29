@@ -1,0 +1,14 @@
+{
+  "values": {
+    "name": "Ravi Kumar",
+    "gender": "male",
+    "phone": "+91 98XXXXXXXX",
+    "place": "Mysuru",
+    "experience": "3",
+    "education": "10th standard",
+    "skills": ["Driving", "Cooking"],
+    "languages": ["Kannada", "Hindi"]
+  },
+  "skillTags": ["driving", "cooking"],
+  "jobTitle": "Driver"
+}

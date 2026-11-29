@@ -1,0 +1,229 @@
+{
+  "_note": "Sample places (demo data), shown when the map service is not available. Two per skill tag, placed around the user's own town by dLat/dLon offsets. Regenerate when skill tags change.",
+  "places": [
+    {
+      "id": "sp1",
+      "name": "Sample Travel Agency",
+      "tag": "driving",
+      "dLat": 0.00721,
+      "dLon": 0,
+      "address": "13, Sample Road"
+    },
+    {
+      "id": "sp2",
+      "name": "Sample Taxi Stand",
+      "tag": "driving",
+      "dLat": 0.0083,
+      "dLon": 0.01539,
+      "address": "16, Sample Road"
+    },
+    {
+      "id": "sp3",
+      "name": "Sample Tiffin Centre",
+      "tag": "cooking",
+      "dLat": -0.00382,
+      "dLon": 0.00628,
+      "address": "19, Sample Road"
+    },
+    {
+      "id": "sp4",
+      "name": "Sample Restaurant",
+      "tag": "cooking",
+      "dLat": -0.01709,
+      "dLon": -0.00092,
+      "address": "22, Sample Road"
+    },
+    {
+      "id": "sp5",
+      "name": "Sample Hotel",
+      "tag": "cleaning",
+      "dLat": -0.00316,
+      "dLon": -0.00666,
+      "address": "25, Sample Road"
+    },
+    {
+      "id": "sp6",
+      "name": "Sample Hospital",
+      "tag": "cleaning",
+      "dLat": 0.00982,
+      "dLon": -0.01441,
+      "address": "28, Sample Road"
+    },
+    {
+      "id": "sp7",
+      "name": "Sample Apartments",
+      "tag": "security",
+      "dLat": 0.00717,
+      "dLon": 0.00077,
+      "address": "31, Sample Road"
+    },
+    {
+      "id": "sp8",
+      "name": "Sample Bank",
+      "tag": "security",
+      "dLat": 0.00669,
+      "dLon": 0.01619,
+      "address": "34, Sample Road"
+    },
+    {
+      "id": "sp9",
+      "name": "Sample Courier Office",
+      "tag": "delivery",
+      "dLat": -0.00444,
+      "dLon": 0.00584,
+      "address": "37, Sample Road"
+    },
+    {
+      "id": "sp10",
+      "name": "Sample Supermarket",
+      "tag": "delivery",
+      "dLat": -0.01691,
+      "dLon": -0.00275,
+      "address": "40, Sample Road"
+    },
+    {
+      "id": "sp11",
+      "name": "Sample Tailoring Shop",
+      "tag": "tailoring",
+      "dLat": -0.00247,
+      "dLon": -0.00696,
+      "address": "43, Sample Road"
+    },
+    {
+      "id": "sp12",
+      "name": "Sample Boutique",
+      "tag": "tailoring",
+      "dLat": 0.01123,
+      "dLon": -0.01328,
+      "address": "46, Sample Road"
+    },
+    {
+      "id": "sp13",
+      "name": "Sample Building Site",
+      "tag": "construction",
+      "dLat": 0.00705,
+      "dLon": 0.00154,
+      "address": "49, Sample Road"
+    },
+    {
+      "id": "sp14",
+      "name": "Sample Hardware Store",
+      "tag": "construction",
+      "dLat": 0.005,
+      "dLon": 0.01682,
+      "address": "52, Sample Road"
+    },
+    {
+      "id": "sp15",
+      "name": "Sample Electrical Shop",
+      "tag": "electrician",
+      "dLat": -0.00501,
+      "dLon": 0.00533,
+      "address": "55, Sample Road"
+    },
+    {
+      "id": "sp16",
+      "name": "Sample Electronics Repair",
+      "tag": "electrician",
+      "dLat": -0.01653,
+      "dLon": -0.00455,
+      "address": "58, Sample Road"
+    },
+    {
+      "id": "sp17",
+      "name": "Sample Plumbing Supplies",
+      "tag": "plumbing",
+      "dLat": -0.00174,
+      "dLon": -0.00719,
+      "address": "61, Sample Road"
+    },
+    {
+      "id": "sp18",
+      "name": "Sample Hardware Store",
+      "tag": "plumbing",
+      "dLat": 0.01252,
+      "dLon": -0.012,
+      "address": "64, Sample Road"
+    },
+    {
+      "id": "sp19",
+      "name": "Sample Garage",
+      "tag": "mechanic",
+      "dLat": 0.00685,
+      "dLon": 0.00229,
+      "address": "67, Sample Road"
+    },
+    {
+      "id": "sp20",
+      "name": "Sample Bike Repair",
+      "tag": "mechanic",
+      "dLat": 0.00327,
+      "dLon": 0.01727,
+      "address": "70, Sample Road"
+    },
+    {
+      "id": "sp21",
+      "name": "Sample Clinic",
+      "tag": "caregiving",
+      "dLat": -0.00552,
+      "dLon": 0.00476,
+      "address": "73, Sample Road"
+    },
+    {
+      "id": "sp22",
+      "name": "Sample Elder Care Home",
+      "tag": "caregiving",
+      "dLat": -0.01598,
+      "dLon": -0.0063,
+      "address": "76, Sample Road"
+    },
+    {
+      "id": "sp23",
+      "name": "Sample Mobile Shop",
+      "tag": "sales",
+      "dLat": -0.001,
+      "dLon": -0.00734,
+      "address": "79, Sample Road"
+    },
+    {
+      "id": "sp24",
+      "name": "Sample Clothes Shop",
+      "tag": "sales",
+      "dLat": 0.01367,
+      "dLon": -0.01059,
+      "address": "82, Sample Road"
+    },
+    {
+      "id": "sp25",
+      "name": "Sample Plant Nursery",
+      "tag": "farming",
+      "dLat": 0.00658,
+      "dLon": 0.00301,
+      "address": "85, Sample Road"
+    },
+    {
+      "id": "sp26",
+      "name": "Sample Dairy Farm",
+      "tag": "farming",
+      "dLat": 0.00149,
+      "dLon": 0.01753,
+      "address": "88, Sample Road"
+    },
+    {
+      "id": "sp27",
+      "name": "Sample Office",
+      "tag": "office",
+      "dLat": -0.00598,
+      "dLon": 0.00414,
+      "address": "91, Sample Road"
+    },
+    {
+      "id": "sp28",
+      "name": "Sample Bank Branch",
+      "tag": "office",
+      "dLat": -0.01525,
+      "dLon": -0.00799,
+      "address": "94, Sample Road"
+    }
+  ]
+}

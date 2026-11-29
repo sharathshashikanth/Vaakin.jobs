@@ -1,0 +1,26 @@
+{
+  "_note": "AI settings. Secrets (API key) go in .env only. AI_PROVIDER / AI_MODEL / AI_BASE_URL in .env override these defaults.",
+  "defaultProvider": "gemini",
+  "timeoutMs": 15000,
+  "retries": 1,
+  "temperature": 0,
+  "maxOutputTokens": 1500,
+  "providers": {
+    "gemini": {
+      "format": "gemini",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "defaultModel": ""
+    },
+    "openai": {
+      "format": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "defaultModel": ""
+    },
+    "anthropic": {
+      "format": "anthropic",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "defaultModel": "",
+      "headers": { "anthropic-version": "2023-06-01" }
+    }
+  }
+}

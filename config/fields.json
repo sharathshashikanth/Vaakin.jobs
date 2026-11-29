@@ -1,0 +1,104 @@
+[
+  {
+    "key": "name",
+    "kind": "text",
+    "titleCase": true,
+    "icon": "user",
+    "required": true,
+    "confirm": true,
+    "aiHint": "the person's full name only (no words like 'my name is')",
+    "maxWords": 4
+  },
+  {
+    "key": "gender",
+    "kind": "choice",
+    "icon": "users",
+    "required": true,
+    "skippable": "prefer-not",
+    "confirmWithoutAi": true,
+    "options": [
+      "male",
+      "female"
+    ],
+    "oldValues": {
+      "man": "male",
+      "woman": "female"
+    },
+    "fallback": "options",
+    "aiHint": "gender: one of 'male', 'female', or 'na' if they prefer not to say"
+  },
+  {
+    "key": "phone",
+    "kind": "phone",
+    "icon": "phone",
+    "required": true,
+    "confirm": true,
+    "fallback": "pad",
+    "aiHint": "mobile number as digits only; convert spoken number words in any language to digits"
+  },
+  {
+    "key": "place",
+    "kind": "text",
+    "titleCase": true,
+    "icon": "map-pin",
+    "required": true,
+    "confirm": true,
+    "aiHint": "the town, city or area where they live (just the place name)",
+    "maxWords": 4
+  },
+  {
+    "key": "experience",
+    "kind": "years",
+    "icon": "briefcase",
+    "required": true,
+    "fallback": "options",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "5",
+      "10"
+    ],
+    "aiHint": "total work experience in years as a number (0 for a fresher); also the main job title if said",
+    "checkAbove": 40,
+    "maxValue": 60,
+    "checkZero": true,
+    "confirmWithoutAi": true
+  },
+  {
+    "key": "education",
+    "kind": "text",
+    "icon": "graduation-cap",
+    "required": true,
+    "skippable": "none",
+    "fallback": "options",
+    "options": [
+      "none",
+      "5",
+      "10",
+      "12",
+      "degree"
+    ],
+    "aiHint": "highest education, short (e.g. '10th standard', 'ITI', 'BA', 'Mechanical engineering'): what they studied, not work they do",
+    "maxWords": 6,
+    "confirmWithoutAi": true
+  },
+  {
+    "key": "skills",
+    "kind": "list",
+    "icon": "wrench",
+    "required": true,
+    "skippable": "none",
+    "aiHint": "list of EVERY skill, trade or kind of work they say they know or can do, including technical, computer or professional skills (e.g. 'driving', 'C programming', 'mechanical design'); short items, keep each one; speech often drops commas, so split skills said one after another ('designing wiring' = 'designing', 'wiring'; 'driving cooking cleaning' = three skills; 'C programming mechanical design' = two) unless the words name one skill together ('electrical wiring', 'AC repair'); a course, degree or class they say they studied ('I studied mechanical engineering') is education, never a skill",
+    "confirmWithoutAi": true
+  },
+  {
+    "key": "languages",
+    "kind": "list",
+    "icon": "languages",
+    "required": true,
+    "aiHint": "list of languages they can speak",
+    "confirmWithoutAi": true
+  }
+]

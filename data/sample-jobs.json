@@ -1,0 +1,341 @@
+{
+  "_note": "Sample openings (demo data, not real jobs). Three per skill tag, placed around the user's own town by dLat/dLon offsets so every place gets openings within 5 km. Regenerate when skill tags change.",
+  "jobs": [
+    {
+      "id": "s1",
+      "tag": "driving",
+      "employer": "Sample Travels",
+      "shift": "day",
+      "dLat": 0.01081,
+      "dLon": 0
+    },
+    {
+      "id": "s2",
+      "tag": "driving",
+      "employer": "Sample Cab Service",
+      "shift": "any",
+      "dLat": 0.01597,
+      "dLon": 0.01761
+    },
+    {
+      "id": "s3",
+      "tag": "driving",
+      "employer": "Sample School Bus Service",
+      "shift": "night",
+      "dLat": -0.00258,
+      "dLon": 0.03787
+    },
+    {
+      "id": "s4",
+      "tag": "cooking",
+      "employer": "Sample Tiffin Centre",
+      "shift": "any",
+      "dLat": -0.0084,
+      "dLon": 0.00699
+    },
+    {
+      "id": "s5",
+      "tag": "cooking",
+      "employer": "Sample Hostel Mess",
+      "shift": "night",
+      "dLat": -0.0232,
+      "dLon": -0.00335
+    },
+    {
+      "id": "s6",
+      "tag": "cooking",
+      "employer": "Sample Catering",
+      "shift": "day",
+      "dLat": -0.02119,
+      "dLon": -0.0311
+    },
+    {
+      "id": "s7",
+      "tag": "cleaning",
+      "employer": "Sample Hospital",
+      "shift": "night",
+      "dLat": 0.00225,
+      "dLon": -0.01087
+    },
+    {
+      "id": "s8",
+      "tag": "cleaning",
+      "employer": "Sample Office Complex",
+      "shift": "day",
+      "dLat": 0.02008,
+      "dLon": -0.0124
+    },
+    {
+      "id": "s9",
+      "tag": "cleaning",
+      "employer": "Sample Hotel",
+      "shift": "any",
+      "dLat": 0.03551,
+      "dLon": 0.01046
+    },
+    {
+      "id": "s10",
+      "tag": "security",
+      "employer": "Sample Apartments",
+      "shift": "day",
+      "dLat": 0.00491,
+      "dLon": 0.0099
+    },
+    {
+      "id": "s11",
+      "tag": "security",
+      "employer": "Sample Bank Branch",
+      "shift": "any",
+      "dLat": -0.00801,
+      "dLon": 0.02262
+    },
+    {
+      "id": "s12",
+      "tag": "security",
+      "employer": "Sample Shopping Mall",
+      "shift": "night",
+      "dLat": -0.034,
+      "dLon": 0.01483
+    },
+    {
+      "id": "s13",
+      "tag": "delivery",
+      "employer": "Sample Courier",
+      "shift": "any",
+      "dLat": -0.00988,
+      "dLon": -0.00452
+    },
+    {
+      "id": "s14",
+      "tag": "delivery",
+      "employer": "Sample Grocery Delivery",
+      "shift": "night",
+      "dLat": -0.00763,
+      "dLon": -0.02276
+    },
+    {
+      "id": "s15",
+      "tag": "delivery",
+      "employer": "Sample Food Delivery",
+      "shift": "day",
+      "dLat": 0.01734,
+      "dLon": -0.03352
+    },
+    {
+      "id": "s16",
+      "tag": "tailoring",
+      "employer": "Sample Boutique",
+      "shift": "night",
+      "dLat": 0.01044,
+      "dLon": -0.00288
+    },
+    {
+      "id": "s17",
+      "tag": "tailoring",
+      "employer": "Sample Garment Unit",
+      "shift": "day",
+      "dLat": 0.01986,
+      "dLon": 0.01276
+    },
+    {
+      "id": "s18",
+      "tag": "tailoring",
+      "employer": "Sample Uniform Shop",
+      "shift": "any",
+      "dLat": 0.00705,
+      "dLon": 0.03727
+    },
+    {
+      "id": "s19",
+      "tag": "construction",
+      "employer": "Sample Builders",
+      "shift": "day",
+      "dLat": -0.00635,
+      "dLon": 0.00899
+    },
+    {
+      "id": "s20",
+      "tag": "construction",
+      "employer": "Sample Road Works",
+      "shift": "any",
+      "dLat": -0.02325,
+      "dLon": 0.00293
+    },
+    {
+      "id": "s21",
+      "tag": "construction",
+      "employer": "Sample Housing Project",
+      "shift": "night",
+      "dLat": -0.0283,
+      "dLon": -0.0244
+    },
+    {
+      "id": "s22",
+      "tag": "electrician",
+      "employer": "Sample Electricals",
+      "shift": "any",
+      "dLat": -0.00057,
+      "dLon": -0.0111
+    },
+    {
+      "id": "s23",
+      "tag": "electrician",
+      "employer": "Sample Apartment Maintenance",
+      "shift": "night",
+      "dLat": 0.01627,
+      "dLon": -0.01732
+    },
+    {
+      "id": "s24",
+      "tag": "electrician",
+      "employer": "Sample Factory",
+      "shift": "day",
+      "dLat": 0.03693,
+      "dLon": 0.00066
+    },
+    {
+      "id": "s25",
+      "tag": "plumbing",
+      "employer": "Sample Plumbing Works",
+      "shift": "night",
+      "dLat": 0.00723,
+      "dLon": 0.00826
+    },
+    {
+      "id": "s26",
+      "tag": "plumbing",
+      "employer": "Sample Hotel Maintenance",
+      "shift": "day",
+      "dLat": -0.00204,
+      "dLon": 0.02398
+    },
+    {
+      "id": "s27",
+      "tag": "plumbing",
+      "employer": "Sample Construction Site",
+      "shift": "any",
+      "dLat": -0.02911,
+      "dLon": 0.02337
+    },
+    {
+      "id": "s28",
+      "tag": "mechanic",
+      "employer": "Sample Car Garage",
+      "shift": "day",
+      "dLat": -0.01068,
+      "dLon": -0.00174
+    },
+    {
+      "id": "s29",
+      "tag": "mechanic",
+      "employer": "Sample Bike Service Centre",
+      "shift": "any",
+      "dLat": -0.0131,
+      "dLon": -0.01996
+    },
+    {
+      "id": "s30",
+      "tag": "mechanic",
+      "employer": "Sample Transport Depot",
+      "shift": "night",
+      "dLat": 0.00831,
+      "dLon": -0.03699
+    },
+    {
+      "id": "s31",
+      "tag": "caregiving",
+      "employer": "Sample Elder Care Home",
+      "shift": "any",
+      "dLat": 0.00936,
+      "dLon": -0.00556
+    },
+    {
+      "id": "s32",
+      "tag": "caregiving",
+      "employer": "Sample Nursing Home",
+      "shift": "night",
+      "dLat": 0.0224,
+      "dLon": 0.00704
+    },
+    {
+      "id": "s33",
+      "tag": "caregiving",
+      "employer": "Sample Day Care",
+      "shift": "day",
+      "dLat": 0.01619,
+      "dLon": 0.03412
+    },
+    {
+      "id": "s34",
+      "tag": "sales",
+      "employer": "Sample Mobile Store",
+      "shift": "night",
+      "dLat": -0.00387,
+      "dLon": 0.01037
+    },
+    {
+      "id": "s35",
+      "tag": "sales",
+      "employer": "Sample Supermarket",
+      "shift": "day",
+      "dLat": -0.02172,
+      "dLon": 0.00902
+    },
+    {
+      "id": "s36",
+      "tag": "sales",
+      "employer": "Sample Textile Shop",
+      "shift": "any",
+      "dLat": -0.03348,
+      "dLon": -0.01604
+    },
+    {
+      "id": "s37",
+      "tag": "farming",
+      "employer": "Sample Farm",
+      "shift": "day",
+      "dLat": -0.00334,
+      "dLon": -0.01057
+    },
+    {
+      "id": "s38",
+      "tag": "farming",
+      "employer": "Sample Plant Nursery",
+      "shift": "any",
+      "dLat": 0.01136,
+      "dLon": -0.02106
+    },
+    {
+      "id": "s39",
+      "tag": "farming",
+      "employer": "Sample Dairy",
+      "shift": "night",
+      "dLat": 0.03584,
+      "dLon": -0.00918
+    },
+    {
+      "id": "s40",
+      "tag": "office",
+      "employer": "Sample Office",
+      "shift": "any",
+      "dLat": 0.00907,
+      "dLon": 0.00605
+    },
+    {
+      "id": "s41",
+      "tag": "office",
+      "employer": "Sample Clinic Front Desk",
+      "shift": "night",
+      "dLat": 0.00407,
+      "dLon": 0.02371
+    },
+    {
+      "id": "s42",
+      "tag": "office",
+      "employer": "Sample School Office",
+      "shift": "day",
+      "dLat": -0.02223,
+      "dLon": 0.03032
+    }
+  ]
+}

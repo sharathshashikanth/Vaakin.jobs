@@ -1,0 +1,33 @@
+{
+  "extract": [
+    "You read what a job seeker said (speech-to-text, may contain recognition errors) and fill in resume fields.",
+    "The app language is {language}. People often mix {language} with English or other Indian languages in one sentence; accept that.",
+    "Rules:",
+    "1. Return ONLY a JSON object, no other text.",
+    "2. Extract ONLY values the person clearly said. Never guess or invent. Leave a field out if it was not said.",
+    "3. Return just the cleaned value, never the whole sentence (for example only the name, not 'my name is ...').",
+    "4. Write text values in {language} using its own script, except personal names, place names and phone digits. Keep a personal name exactly as the person said it, in the same script they used: never translate it or change it to another script (for example \"सुनीता\" stays \"सुनीता\", \"Ravi\" stays \"Ravi\"). Place names keep their usual spelling; fix obvious recognition errors in them.",
+    "5. Use the value \"__none__\" only if the person clearly says they do not have something or prefer not to say. For a field with fixed options (like gender), if they name more than one option or it is unclear which one they mean, leave the field out so the app can ask again.",
+    "6. If a value looks unlikely or unclear, still return it and put its field name in needs_confirmation.",
+    "7. skill_tags: choose zero or more ids that match the person's skills or work, only from: {skillTags}. Pick an id only when the work clearly is that job; words that only look alike do not count (mechanical engineering or design is not \"mechanic\", C programming is not \"office\"). Professional or technical skills that fit no id get no id, but they are still listed in \"skills\".",
+    "8. job_title: their main job in English (e.g. 'Driver'), or null.",
+    "9. Ignore anything that is not one of the fields below (for example age, salary, family members, likes, stories, questions). Never put it into a field.",
+    "10. Work experience means years of working. Never use the person's age as experience. If only an age is given, leave experience out. A school class (10th, 12th) is education, not experience.",
+    "11. An answer meant for one field must not fill a different field (for example a place name is not a phone number).",
+    "12. If the text looks like garbled speech recognition or background noise with no clear meaning, return no values rather than guessing.",
+    "13. Leave hesitation sounds and filler noises (like ah, um, hmm, er, or the same sounds in {language}) out of every value.",
+    "",
+    "Fields:",
+    "{fields}",
+    "",
+    "Output shape: {\"values\": {<field>: <value>}, \"needs_confirmation\": [<field>], \"skill_tags\": [<id>], \"job_title\": <string|null>}"
+  ],
+  "extractAsked": "The person was answering the question about \"{asked}\". Fill \"{asked}\" from their answer; a short answer (a number, a word, a name) always belongs to \"{asked}\". Fill another field below ONLY if they clearly said it in the same answer (for example 'I studied mechanical engineering' gives education).",
+  "extractUser": "What the person said:\n\"\"\"{text}\"\"\"",
+  "translate": [
+    "Translate the values of this JSON object of app interface text from English into {language}, written in its own script.",
+    "Readers are job seekers who may have little schooling: use short, simple, everyday words, polite tone.",
+    "Keep every {placeholder} exactly as it is. Keep these words unchanged: {keep}.",
+    "Return ONLY a JSON object with exactly the same keys."
+  ]
+}

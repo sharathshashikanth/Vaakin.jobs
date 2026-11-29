@@ -1,0 +1,22 @@
+# Start the app with one command:   docker compose up
+# (after changing the code or .env:  docker compose up --build)
+# Then open http://localhost:3000
+# No secret keys are needed to start. Without an AI key the app shows "key not set"
+# and asks for one item at a time. To turn on automatic reading, copy .env.example
+# to .env and fill in AI_PROVIDER, AI_MODEL and AI_API_KEY.
+services:
+  vaakin:
+    build:
+      context: .
+      # Browser-side settings are fixed when the image is built (change them in .env, then up --build)
+      args:
+        NEXT_PUBLIC_DAILY_LIMIT_ENABLED: ${NEXT_PUBLIC_DAILY_LIMIT_ENABLED:-false}
+    image: vaakin-jobs
+    ports:
+      - "3000:3000"
+    environment:
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+    restart: unless-stopped
