@@ -8,7 +8,7 @@ Built for the Wispr × Scaler "Build for Bharat" hackathon, Round 2 (deadline 30
 
 Round 2 rules the code must keep meeting:
 - `docker compose up` starts it with one command, with **no keys and no .env**; the main screen must show, and features needing a key say "key not set".
-- `.env.example` lists every env variable with placeholder values. Never commit `.env` or a real key.
+- `.env.example` lists every env variable with placeholder values. Never commit `.env` or a real key. `AI_*` values starting with `placeholderPrefix` (`config/ai.json`, "your-") count as not set (`lib/ai/provider.ts`, 30 Nov), so an unedited copy of the file still shows "key not set".
 - No demo/simulation tools in the app (removed 28 Nov at the owner's request): error messages show only when the real problem happens.
 - `NEXT_PUBLIC_*` values are build-time, so they are passed as Docker build args in `docker-compose.yml`.
 - Voice-first: users give input by voice; typing is only a fallback.

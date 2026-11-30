@@ -51,12 +51,18 @@ const FORMATS: Record<string, (c: Call, system: string, user: string) => Promise
   },
 };
 
+// A placeholder copied from .env.example ("your-...") counts as not set, so the app still says "key not set".
+const setting = (value?: string) => {
+  const v = value?.trim() ?? "";
+  return v.startsWith(aiConfig.placeholderPrefix) ? "" : v;
+};
+
 export function aiSettings() {
-  const provider = (process.env.AI_PROVIDER?.trim() || aiConfig.defaultProvider).toLowerCase();
+  const provider = (setting(process.env.AI_PROVIDER) || aiConfig.defaultProvider).toLowerCase();
   const p = PROVIDERS[provider];
-  const key = process.env.AI_API_KEY?.trim() || "";
-  const model = process.env.AI_MODEL?.trim() || p?.defaultModel || "";
-  const baseUrl = (process.env.AI_BASE_URL?.trim() || p?.baseUrl || "").replace(/\/$/, "");
+  const key = setting(process.env.AI_API_KEY);
+  const model = setting(process.env.AI_MODEL) || p?.defaultModel || "";
+  const baseUrl = (setting(process.env.AI_BASE_URL) || p?.baseUrl || "").replace(/\/$/, "");
   const format = p && FORMATS[p.format] ? p.format : "";
   // Usable only when the provider is known and key + model are set.
   return { provider, format, key, model, baseUrl, headers: p?.headers ?? {}, keySet: Boolean(format && key && model && baseUrl) };

@@ -33,7 +33,8 @@ No secret keys are needed to start. Without an AI key the app shows **"key not s
 
 ```bash
 cp .env.example .env      # Windows: copy .env.example .env
-# open .env, fill in AI_MODEL= and AI_API_KEY=, save
+# open .env, replace the AI_MODEL and AI_API_KEY placeholders, save
+# (leave AI_BASE_URL as it is: "your-..." placeholders count as not set)
 docker compose up --build
 ```
 

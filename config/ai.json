@@ -1,5 +1,7 @@
 {
   "_note": "AI settings. Secrets (API key) go in .env only. AI_PROVIDER / AI_MODEL / AI_BASE_URL in .env override these defaults.",
+  "_placeholderNote": "Values in .env that start with placeholderPrefix (as in .env.example) count as not set.",
+  "placeholderPrefix": "your-",
   "defaultProvider": "gemini",
   "timeoutMs": 15000,
   "retries": 1,
