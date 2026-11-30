@@ -12,11 +12,20 @@ Built for the Wispr × Scaler **Build for Bharat** hackathon (Round 2 prototype)
 
 ## Run it (one command)
 
+Needs **Docker** (Docker Desktop on Windows or Mac) and **Git**. Nothing else: no Node.js, no `.env`, no keys, no folders to create.
+
 ```bash
+git clone https://github.com/sharath1995/vaakin-jobs.git   # creates the vaakin-jobs folder
+cd vaakin-jobs
 docker compose up
 ```
 
-Open **http://localhost:3000**. The first start builds the app (a few minutes). After changing the code or `.env`, run `docker compose up --build` to rebuild.
+Open **http://localhost:3000**. The first start builds the app (a few minutes).
+
+- **Already have the folder?** Don't clone again (that would make a second `vaakin-jobs` inside it). Go into it and update instead: `cd vaakin-jobs`, then `git pull` and `docker compose up --build`.
+- **Port 3000 busy?** Stop whatever uses it, or change `"3000:3000"` to `"3001:3000"` in `docker-compose.yml` and open http://localhost:3001.
+- **Stop it:** press Ctrl + C, then `docker compose down`.
+- After changing the code or `.env`, run `docker compose up --build` to rebuild.
 
 No secret keys are needed to start. Without an AI key the app shows **"key not set"** and asks for one item at a time. Everything else (resume, PDF, image, sharing, jobs, places, sample mode) still works.
 
