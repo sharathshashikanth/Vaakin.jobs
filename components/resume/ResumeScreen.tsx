@@ -32,6 +32,7 @@ export function ResumeScreen() {
   const [listening, setListening] = useState(false);
   const [working, setWorking] = useState(false);
   const [note, setNote] = useState("");
+  const [voiceNote, setVoiceNote] = useState(""); // "no voice for this language" next to the Listen button
   const [dialog, setDialog] = useState<"new" | "clear" | null>(null);
   // Both files are made from copies kept off screen (fixed-width PDF, 9:16 Status image), so either is ready
   // whichever tab is showing.
@@ -77,13 +78,15 @@ export function ResumeScreen() {
     if (listening) { speechSynthesis.cancel(); setListening(false); return; }
     // Use a voice of the chosen language; if this phone has none, say so instead of reading in another language.
     const voice = await voiceFor(language.speech);
-    if (!voice) { setNote(t(a.isTouch ? "noVoice" : "noVoiceComputer")); return; }
-    setNote("");
+    const noVoice = () => setVoiceNote(t(a.isTouch ? "noVoice" : "noVoiceComputer"));
+    if (!voice) { noVoice(); return; }
+    setVoiceNote("");
     const u = new SpeechSynthesisUtterance(text.replace(t("builtUsing"), ""));
     u.voice = voice;
     u.lang = voice.lang;
     u.onend = () => setListening(false);
-    u.onerror = () => setListening(false);
+    // The device has the voice listed but cannot speak with it: say so instead of staying silent
+    u.onerror = (e) => { setListening(false); if (e.error !== "canceled" && e.error !== "interrupted") noVoice(); };
     speechSynthesis.speak(u);
     setListening(true);
   };
@@ -129,6 +132,8 @@ export function ResumeScreen() {
         <span style={{ flex: 1 }} />
         <button className="cp" style={{ margin: 0 }} onClick={listen}><Icon name="volume" size={18} />{listening ? t("stop") : t("listen")}</button>
       </div>
+      {/* Shown right under Listen: the user is looking here, not at the bottom of the page */}
+      {voiceNote && <NoticeBox type="w" text={voiceNote} onClose={() => setVoiceNote("")} />}
       <div style={{ minHeight: 440, marginBottom: 8 }}>
         {fmt === "pdf" ? <ResumeView values={values} t={t} /> : <StatusView values={values} t={t} />}
       </div>
