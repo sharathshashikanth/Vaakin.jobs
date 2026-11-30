@@ -165,3 +165,11 @@ It sends real-world answers to `/api/extract` and prints PASS or FAIL. The answe
 There's no login. The resume is kept only in the browser's local storage on the user's device, and **Clear my data** removes it. Only the words of an answer are sent to the AI provider. Every job and place shown is **sample data** unless it comes from OpenStreetMap, and the app never sends anything to a real employer.
 
 Map data © OpenStreetMap contributors.
+
+---
+
+## Copyright
+
+© 2026 Sharath Kumar S. All rights reserved.
+
+This code is shared publicly for the Wispr × Scaler **Build for Bharat** hackathon, so it can be viewed and run for judging. It is not licensed for reuse, redistribution or commercial use without written permission.
